@@ -203,6 +203,14 @@ export default function SupportChat() {
     if (!open) setUnread(0);
   };
 
+  // Lets other pages open the widget programmatically, e.g. a "Chat With Us" CTA:
+  // window.dispatchEvent(new Event("bshop_open_chat"))
+  useEffect(() => {
+    const openWidget = () => { setOpen(true); setUnread(0); };
+    window.addEventListener("bshop_open_chat", openWidget);
+    return () => window.removeEventListener("bshop_open_chat", openWidget);
+  }, []);
+
   const endChat = async () => {
     if (!sessionId) return;
     if (typeof window !== "undefined" && !window.confirm("End this conversation? You can start a new one anytime.")) return;

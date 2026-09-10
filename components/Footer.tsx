@@ -56,6 +56,11 @@ const SOCIALS = [
 ];
 
 const FOOTER_LINKS = {
+  "Services": [
+    { label: "Web Development",  href: "/web-development" },
+    { label: "Web Hosting",      href: "/hosting" },
+    { label: "Website Builder",  href: "/website-builder" },
+  ],
   "Hosting": [
     { label: "Business Starter", href: "/hosting" },
     { label: "Business Grower",  href: "/hosting" },
@@ -71,7 +76,6 @@ const FOOTER_LINKS = {
   "Company": [
     { label: "About Us",         href: "/about" },
     { label: "Digital Campfire", href: "/digital-campfire" },
-    { label: "Website Builder",  href: "/website-builder" },
     { label: "Contact Us",       href: "/contact" },
     { label: "Privacy Policy",   href: "/privacy" },
   ],
@@ -120,7 +124,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-white pt-12 pb-5 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-16 border-b border-white/10">
 
           {/* Brand column */}
           <motion.div
