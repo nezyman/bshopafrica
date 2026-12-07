@@ -5,6 +5,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { PaymentIconsRow } from "@/components/PaymentIcons";
+import { useChristmas } from "@/components/christmas/useChristmas";
+import { FooterGarlandLine, FooterTree } from "@/components/christmas/FooterFestive";
 
 /* ─── Social icons ──────────────────────────────────────────────────────── */
 function TwitterIcon() {
@@ -112,6 +114,7 @@ const itemVariants = {
 };
 
 export default function Footer() {
+  const xmas = useChristmas();
   const [email, setEmail] = useState("");
   const [focused, setFocused] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -122,7 +125,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-black text-white pt-12 pb-5 px-4 sm:px-6 lg:px-8">
+    <footer className={`bg-black text-white pt-12 pb-5 px-4 sm:px-6 lg:px-8${xmas ? " relative" : ""}`}>
+      {xmas && <FooterGarlandLine />}
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-10 pb-16 border-b border-white/10">
 
@@ -269,7 +273,7 @@ export default function Footer() {
         >
           <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
             <p className="text-xs text-gray-500">
-              © {new Date().getFullYear()} The B.Shop · All rights reserved.
+              © {new Date().getFullYear()} The B.Shop · All rights reserved.{xmas && <> <FooterTree /></>}
             </p>
             <div className="flex gap-3">
               {LEGAL.map((l) => (

@@ -138,3 +138,66 @@ a.btn:active {
   -webkit-text-fill-color: transparent;
   animation: shimmer-move 3.5s linear infinite;
 }
+
+@keyframes xmas-fall {
+  0%   { transform: translate3d(0, -4vh, 0); }
+  50%  { transform: translate3d(var(--sway, 20px), 50vh, 0); }
+  100% { transform: translate3d(calc(var(--sway, 20px) * -0.6), 106vh, 0); }
+}
+
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(2.2deg); }
+  50%      { transform: rotate(-2.2deg); }
+}
+
+@keyframes xmas-glow {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.45; }
+}
+
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.7); }
+  50%      { opacity: 1;    transform: scale(1.1); }
+}
+
+.xmas-flake {
+  position: absolute;
+  top: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, #ece3fb 62%, rgba(196, 181, 253, 0) 100%);
+  box-shadow: 0 0 3px rgba(139, 92, 246, 0.35);
+  animation-name: xmas-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.xmas-swing {
+  animation: xmas-swing 5s ease-in-out infinite;
+}
+
+.xmas-light {
+  animation: xmas-glow 3.2s ease-in-out infinite;
+}
+
+.xmas-twinkle {
+  animation: xmas-twinkle 2.8s ease-in-out infinite;
+}
+
+@media (max-width: 640px) {
+  .xmas-flake:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow,
+  .xmas-sparkle {
+    display: none !important;
+  }
+  .xmas-swing,
+  .xmas-light,
+  .xmas-twinkle {
+    animation: none !important;
+  }
+}

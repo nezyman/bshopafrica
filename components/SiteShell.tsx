@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import ScrollProgress from "@/components/ScrollProgress";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
+import ChristmasStrip from "@/components/christmas/ChristmasStrip";
+import ChristmasLayer from "@/components/christmas/ChristmasLayer";
+import { useChristmas } from "@/components/christmas/useChristmas";
 
 function isDashboard(pathname: string) {
   return pathname.startsWith("/dashboard");
@@ -13,16 +16,23 @@ function isDashboard(pathname: string) {
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const xmas = useChristmas();
   if (isDashboard(pathname)) return null;
   return (
     <>
-      <AnnouncementBanner />
-      <div className="fixed left-0 right-0 z-50 h-8 bg-black flex items-center justify-center px-4"
-        style={{ top: "var(--announce-h, 0px)" }}>
-        <p className="text-sm font-semibold tracking-wide shimmer-text whitespace-nowrap">
-          Get a FREE DOMAIN on Your First Year
-        </p>
-      </div>
+      {xmas ? (
+        <ChristmasStrip />
+      ) : (
+        <>
+          <AnnouncementBanner />
+          <div className="fixed left-0 right-0 z-50 h-8 bg-black flex items-center justify-center px-4"
+            style={{ top: "var(--announce-h, 0px)" }}>
+            <p className="text-sm font-semibold tracking-wide shimmer-text whitespace-nowrap">
+              Get a FREE DOMAIN on Your First Year
+            </p>
+          </div>
+        </>
+      )}
       <Header />
     </>
   );
@@ -40,6 +50,7 @@ export function SiteExtras() {
   return (
     <>
       <ScrollProgress />
+      <ChristmasLayer />
       <CookieBanner />
     </>
   );

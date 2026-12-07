@@ -9,6 +9,8 @@ import { User } from "lucide-react";
 import { getCartCount } from "@/lib/cart";
 import { getUnreadCount, getNotifications, markAllRead, markRead, clearNotifications, type AppNotification } from "@/lib/notifications";
 import { isSessionExpired, clearAuth, refreshSession, authHeaders } from "@/lib/auth";
+import { useChristmas } from "@/components/christmas/useChristmas";
+import { LogoHat, HollyWrap } from "@/components/christmas/HeaderFestive";
 
 // Primary links — always shown on md+ screens
 const PRIMARY_NAV = [
@@ -124,8 +126,9 @@ const DARK_HERO_PATHS = [
 export default function Header() {
   const router   = useRouter();
   const pathname = usePathname();
+  const xmas     = useChristmas();
 
-  const [scrolled,      setScrolled]      = useState(false);
+  const [scrolled,     setScrolled]      = useState(false);
   const [menuOpen,      setMenuOpen]      = useState(false);
   const [moreOpen,      setMoreOpen]      = useState(false);
   const [cartCount,     setCartCount]     = useState(0);
@@ -266,7 +269,7 @@ export default function Header() {
 
           {/* Logo */}
           {!isDashboard && (
-            <Link href="/" className="flex-shrink-0">
+            <Link href="/" className={xmas ? "flex-shrink-0 relative" : "flex-shrink-0"}>
               <Image
                 src={onDarkHero
                   ? "/The-Bshop-logo-REVAMPED-2025_white-logo-landscape-scaled.png"
@@ -276,6 +279,7 @@ export default function Header() {
                 className="h-11 lg:h-12 w-auto object-contain transition-opacity duration-300"
                 priority
               />
+              {xmas && <LogoHat />}
             </Link>
           )}
 
@@ -492,6 +496,7 @@ export default function Header() {
             )}
 
             {/* Get Started → /hosting */}
+            <HollyWrap active={xmas}>
             <Link href="/hosting"
               className={`relative overflow-hidden ml-1 inline-flex items-center px-4 lg:px-5 py-2.5 rounded-full text-xs lg:text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
                 onDarkHero
@@ -505,6 +510,7 @@ export default function Header() {
                 transition={{ duration: 0.55, ease: "easeInOut" }}
               />
             </Link>
+            </HollyWrap>
           </div>
 
           {/* Mobile hamburger */}

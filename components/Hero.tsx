@@ -9,8 +9,60 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useChristmas } from "@/components/christmas/useChristmas";
+import {
+  HeroGarlands,
+  HeroWash,
+  HolidayPill,
+  PrimaryButtonWrap,
+  SecondaryButtonWrap,
+  TrustSparkle,
+  HeroBadgeFestive,
+} from "@/components/christmas/HeroExtras";
 
 const HEADLINE_WORDS = ["Your", "Digital", "Story", "Starts", "Here"];
+
+function Passthrough({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
+}
+
+function HostingBadge({ className, festive }: { className: string; festive?: boolean }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 1.7, duration: 0.6 }}
+    >
+      <div className="w-9 h-9 rounded-full bg-purple-100 flex items-center justify-center text-[#6B21A8]">
+        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <div>
+        <p className="text-xs text-gray-400 font-medium">Hosting from</p>
+        <p className="text-sm font-bold text-black">$8<span className="text-gray-400 font-normal">/mo</span></p>
+      </div>
+      {festive && <HeroBadgeFestive kind="hosting" />}
+    </motion.div>
+  );
+}
+
+function UptimeBadge({ className, festive }: { className: string; festive?: boolean }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 2.0, duration: 0.6 }}
+    >
+      <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div>
+        <p className="text-xs text-purple-300 font-medium">Performance</p>
+        <p className="text-sm font-bold text-white">99.9% Uptime</p>
+      </div>
+      {festive && <HeroBadgeFestive kind="uptime" />}
+    </motion.div>
+  );
+}
 
 /* ─── Magnetic button ────────────────────────────────────────────────────── */
 function MagneticButton({
@@ -69,6 +121,9 @@ function MagneticButton({
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
   const [mob, setMob] = useState(false);
+  const xmas = useChristmas();
+  const PrimaryWrap = xmas ? PrimaryButtonWrap : Passthrough;
+  const SecondaryWrap = xmas ? SecondaryButtonWrap : Passthrough;
 
   /* smooth parallax motion values */
   const rawX = useMotionValue(0);
@@ -126,11 +181,19 @@ export default function Hero() {
         }}
       />
 
+      {xmas && (
+        <>
+          <HeroWash />
+          <HeroGarlands />
+        </>
+      )}
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10 lg:py-14">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
 
           {/* ── Left ── */}
           <div className="space-y-8 text-center lg:text-left">
+            {xmas && <HolidayPill />}
             <motion.h1
               className="text-5xl sm:text-6xl lg:text-7xl font-black text-black leading-[1.08] tracking-tight"
               variants={containerVariants}
@@ -169,12 +232,16 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.45, duration: 0.7, ease: "easeOut" }}
             >
-              <MagneticButton href="#domain-search" variant="primary">
-                Find Your Domain
-              </MagneticButton>
-              <MagneticButton href="/contact" variant="secondary">
-                Need a Pro Design? Let&apos;s Talk.
-              </MagneticButton>
+              <PrimaryWrap>
+                <MagneticButton href="#domain-search" variant="primary">
+                  Find Your Domain
+                </MagneticButton>
+              </PrimaryWrap>
+              <SecondaryWrap>
+                <MagneticButton href="/contact" variant="secondary">
+                  Need a Pro Design? Let&apos;s Talk.
+                </MagneticButton>
+              </SecondaryWrap>
             </motion.div>
 
             {/* Trust badges */}
@@ -186,17 +253,50 @@ export default function Hero() {
             >
               <span className="flex items-center gap-1.5">
                 <span className="text-green-500">✓</span> Free SSL
+                {xmas && <TrustSparkle />}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="text-green-500">✓</span> 99.9% Uptime
+                {xmas && <TrustSparkle delay={0.9} />}
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="text-green-500">✓</span> 24/7 Support
+                {xmas && <TrustSparkle delay={1.8} />}
               </span>
             </motion.div>
           </div>
 
           {/* ── Right ── */}
+          {xmas ? (
+            <motion.div
+              className="relative flex items-center justify-center"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.div
+                style={!mob ? { x: imgX, y: imgY } : {}}
+                className="relative z-10 w-full max-w-[420px] sm:max-w-[500px] lg:max-w-[580px] will-change-transform"
+              >
+                <Image
+                  src="/christmas/hero-gifts.webp"
+                  alt="Chess king surrounded by festive gifts"
+                  width={900}
+                  height={600}
+                  className="w-full h-auto object-contain"
+                  priority
+                />
+                <HostingBadge
+                  festive
+                  className="absolute top-[19%] right-[6%] sm:right-[8%] bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20 max-sm:scale-[0.72] origin-top-right"
+                />
+                <UptimeBadge
+                  festive
+                  className="absolute top-[74%] left-[2%] bg-[#6B21A8] rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20 max-sm:scale-[0.72] origin-top-left"
+                />
+              </motion.div>
+            </motion.div>
+          ) : (
           <motion.div
             className="relative flex items-center justify-center"
             initial={{ opacity: 0, scale: 0.9 }}
@@ -229,35 +329,12 @@ export default function Hero() {
             </motion.div>
 
             {/* floating badge — domains */}
-            <motion.div
-              className="absolute top-6 right-4 lg:right-0 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.7, duration: 0.6 }}
-            >
-              <div className="w-9 h-9 rounded-full bg-purple-100 flex items-center justify-center text-[#6B21A8]">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
-              <div>
-                <p className="text-xs text-gray-400 font-medium">Hosting from</p>
-                <p className="text-sm font-bold text-black">$8<span className="text-gray-400 font-normal">/mo</span></p>
-              </div>
-            </motion.div>
+            <HostingBadge className="absolute top-6 right-4 lg:right-0 bg-white rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20" />
 
             {/* floating badge — speed */}
-            <motion.div
-              className="absolute bottom-8 left-0 lg:-left-4 bg-[#6B21A8] rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.0, duration: 0.6 }}
-            >
-              <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              <div>
-                <p className="text-xs text-purple-300 font-medium">Performance</p>
-                <p className="text-sm font-bold text-white">99.9% Uptime</p>
-              </div>
-            </motion.div>
+            <UptimeBadge className="absolute bottom-8 left-0 lg:-left-4 bg-[#6B21A8] rounded-2xl shadow-xl px-4 py-3 flex items-center gap-3 z-20" />
           </motion.div>
+          )}
         </div>
       </div>
 
