@@ -42,13 +42,15 @@ export default function ChristmasStrip() {
 
   return (
     <div
+      role="region"
+      aria-label="Seasonal announcement"
       className="fixed left-0 right-0 z-50 h-8 overflow-hidden border-y border-[#d4af6a]/70 text-white"
       style={{
         top: "var(--announce-h, 0px)",
         background: "linear-gradient(90deg,#3b0f66 0%,#6B21A8 50%,#3b0f66 100%)",
       }}
     >
-      <StripSprig className="pointer-events-none absolute left-0 top-0 h-full w-14 sm:w-36 lg:w-44" />
+      <StripSprig className="pointer-events-none absolute left-0 top-0 h-full w-14 sm:w-36 lg:w-44" aria-hidden="true" />
       <StripSprig className="pointer-events-none absolute right-0 top-0 h-full w-14 -scale-x-100 sm:w-36 lg:w-44" />
       <div className="relative flex h-full items-center justify-center px-16 sm:px-36 lg:px-44">
         <p

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, useId, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
@@ -30,15 +30,14 @@ interface LoggedInClient {
   sessionToken: string;
 }
 
-/* ─── Icons ──────────────────────────────────────────────────────────────── */
 function EyeIcon({ open }: { open: boolean }) {
   return open ? (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true" focusable="false">
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
   ) : (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true" focusable="false">
       <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
       <line x1="1" y1="1" x2="23" y2="23" />
     </svg>
@@ -47,7 +46,7 @@ function EyeIcon({ open }: { open: boolean }) {
 
 function Spinner() {
   return (
-    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
     </svg>
@@ -56,7 +55,7 @@ function Spinner() {
 
 function GoogleIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none">
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" aria-hidden="true" focusable="false">
       <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
       <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
       <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" />
@@ -65,7 +64,6 @@ function GoogleIcon() {
   );
 }
 
-/* ─── Left panel ─────────────────────────────────────────────────────────── */
 function LeftPanel() {
   return (
     <motion.div
@@ -98,14 +96,14 @@ function LeftPanel() {
         />
       </div>
       <div className="relative z-10 mt-auto mb-auto pt-16">
-        <motion.h1
+        <motion.p
           className="text-5xl font-black text-white mb-4 leading-tight"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.75, ease: EASE }}
         >
           Welcome Back
-        </motion.h1>
+        </motion.p>
         <motion.p
           className="text-purple-200 text-lg mb-10 max-w-xs leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
@@ -124,7 +122,7 @@ function LeftPanel() {
               transition={{ delay: 0.55 + i * 0.1, duration: 0.5 }}
             >
               <span className="flex-shrink-0 w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-bold">
-                ✓
+                <span aria-hidden="true">✓</span>
               </span>
               <span className="text-white/90 font-medium">{perk}</span>
             </motion.li>
@@ -135,7 +133,6 @@ function LeftPanel() {
   );
 }
 
-/* ─── Login Page ─────────────────────────────────────────────────────────── */
 function LoginPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -147,8 +144,16 @@ function LoginPageInner() {
   const [loading,        setLoading]        = useState(false);
   const [error,          setError]          = useState<string | null>(null);
   const [notFound,       setNotFound]       = useState(false);
+  const uid = useId();
+  const emailId = `${uid}-email`;
+  const pwId = `${uid}-password`;
+  const errId = `${uid}-error`;
+  const feedbackRef = useRef<HTMLDivElement>(null);
 
-  /* ── Credentials step ── */
+  useEffect(() => {
+    if (error || notFound) feedbackRef.current?.focus();
+  }, [error, notFound]);
+
   const handleCredentials = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -189,7 +194,6 @@ function LoginPageInner() {
     <div className="min-h-screen flex">
       <LeftPanel />
 
-      {/* Right — form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 bg-white">
         <AnimatePresence mode="wait">
           <motion.div
@@ -200,52 +204,65 @@ function LoginPageInner() {
             animate="visible"
             exit={{ opacity: 0, x: -20 }}
           >
-              {/* mobile logo */}
               <motion.div variants={fadeUp} className="lg:hidden mb-10 flex justify-center">
                 <Image src="/logo.png" alt="The B.Shop" width={160} height={48} className="h-10 w-auto object-contain" />
               </motion.div>
 
               <motion.div variants={fadeUp} className="mb-8">
-                <h2 className="text-3xl font-black text-black mb-1">Log In to Your Account</h2>
-                <p className="text-gray-500 text-sm">Welcome back, we missed you.</p>
+                <h1 className="text-3xl font-black text-black mb-1">Log In to Your Account</h1>
+                <p className="text-gray-600 text-sm">Welcome back, we missed you.</p>
               </motion.div>
 
               <form onSubmit={handleCredentials} className="space-y-5">
                 <motion.div variants={fadeUp}>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                  <label htmlFor={emailId} className="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
                   <input
+                    id={emailId}
                     type="email"
+                    name="email"
+                    autoComplete="username"
+                    aria-required="true"
+                    aria-invalid={error || notFound ? true : undefined}
+                    aria-describedby={error ? errId : undefined}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     required
-                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-400 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]"
+                    className="w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-500 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]"
                   />
                 </motion.div>
 
                 <motion.div variants={fadeUp}>
                   <div className="flex items-center justify-between mb-2">
-                    <label className="text-sm font-semibold text-gray-700">Password</label>
+                    <label htmlFor={pwId} className="text-sm font-semibold text-gray-700">Password</label>
                     <Link
                       href="/forgot-password"
-                      className="text-xs font-semibold text-[#6B21A8] hover:underline"
+                      className="inline-block py-1 text-xs font-semibold text-[#6B21A8] hover:underline"
                     >
                       Forgot Password?
                     </Link>
                   </div>
                   <div className="relative">
                     <input
+                      id={pwId}
                       type={showPw ? "text" : "password"}
+                      name="password"
+                      autoComplete="current-password"
+                      aria-required="true"
+                      aria-invalid={error ? true : undefined}
+                      aria-describedby={error ? errId : undefined}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
                       required
-                      className="w-full px-4 py-3.5 pr-12 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-400 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]"
+                      className="w-full px-4 py-3.5 pr-12 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-500 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPw((v) => !v)}
-                      className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6B21A8] transition-colors"
+                      aria-label={showPw ? "Hide password" : "Show password"}
+                      aria-pressed={showPw}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-gray-600 hover:text-[#6B21A8] transition-colors"
                     >
                       <EyeIcon open={showPw} />
                     </button>
@@ -265,22 +282,30 @@ function LoginPageInner() {
                 </motion.div>
               </form>
 
+              <p role="status" aria-live="polite" className="sr-only">{loading ? "Logging in…" : ""}</p>
+
               {error && (
                 <motion.div
+                  ref={feedbackRef}
+                  tabIndex={-1}
+                  role="alert"
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-xl"
+                  className="mt-4 flex items-center gap-2 px-4 py-3 bg-red-50 border border-red-200 rounded-xl outline-none"
                 >
-                  <span className="text-red-500 text-base">✕</span>
-                  <p className="text-sm text-red-600 font-medium">{error}</p>
+                  <span className="text-red-700 text-base" aria-hidden="true">✕</span>
+                  <p id={errId} className="text-sm text-red-700 font-medium"><span className="sr-only">Error: </span>{error}</p>
                 </motion.div>
               )}
 
               {notFound && (
                 <motion.div
+                  ref={feedbackRef}
+                  tabIndex={-1}
+                  role="alert"
                   initial={{ opacity: 0, y: -6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-4 px-4 py-3.5 bg-amber-50 border border-amber-200 rounded-xl"
+                  className="mt-4 px-4 py-3.5 bg-amber-50 border border-amber-200 rounded-xl outline-none"
                 >
                   <p className="text-sm text-amber-800 font-medium mb-1.5">
                     No account found with that email address.
@@ -296,7 +321,7 @@ function LoginPageInner() {
 
               <motion.div variants={fadeUp} className="my-6 flex items-center gap-4">
                 <div className="flex-1 h-px bg-gray-200" />
-                <span className="text-xs text-gray-400 font-medium">or</span>
+                <span className="text-xs text-gray-600 font-medium">or</span>
                 <div className="flex-1 h-px bg-gray-200" />
               </motion.div>
 
@@ -310,7 +335,7 @@ function LoginPageInner() {
                 </button>
               </motion.div>
 
-              <motion.p variants={fadeUp} className="mt-8 text-center text-sm text-gray-500">
+              <motion.p variants={fadeUp} className="mt-8 text-center text-sm text-gray-600">
                 Don&apos;t have an account?{" "}
                 <Link href="/signup" className="text-[#6B21A8] font-bold hover:underline">
                   Sign up

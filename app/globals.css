@@ -201,3 +201,82 @@ a.btn:active {
     animation: none !important;
   }
 }
+
+:focus-visible {
+  outline: 3px solid #6b21a8 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+:where(.bg-black, .bg-gray-900, .bg-\[\#111111\], footer) :focus-visible {
+  outline-color: #d8b4fe !important;
+  box-shadow: 0 0 0 2px #000000;
+}
+
+[id="main-content"]:focus {
+  outline: none !important;
+  box-shadow: none;
+}
+
+html.a11y-text-1 { font-size: 112.5%; }
+html.a11y-text-2 { font-size: 125%; }
+html.a11y-text-3 { font-size: 150%; }
+
+html.a11y-contrast {
+  filter: contrast(1.35) saturate(1.1);
+}
+html.a11y-contrast :focus-visible {
+  outline-width: 4px !important;
+}
+
+html.a11y-links a:not(.a11y-widget a) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+html.a11y-spacing body :where(p, li, dd, dt, label, td, th, a, span, h1, h2, h3, h4, h5, h6, button, input, textarea, select) {
+  line-height: 1.8 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.12em !important;
+}
+
+html.a11y-font body,
+html.a11y-font body :where(*) {
+  font-family: Verdana, Tahoma, "Trebuchet MS", ui-sans-serif, sans-serif !important;
+}
+
+html.a11y-no-motion,
+html.a11y-no-motion *,
+html.a11y-no-motion *::before,
+html.a11y-no-motion *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-no-motion .xmas-snow,
+html.a11y-no-motion .xmas-sparkle {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight !important;
+  }
+  .xmas-snow {
+    display: none !important;
+  }
+}

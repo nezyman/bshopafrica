@@ -90,7 +90,7 @@ export function HeroBadgeFestive({ kind }: { kind: "hosting" | "uptime" }) {
     return (
       <>
         <Holly className="pointer-events-none absolute -right-3 -top-4 h-8 w-9" />
-        <svg viewBox="0 0 20 34" className="pointer-events-none absolute -bottom-6 left-1 h-8 w-5" aria-hidden="true">
+        <svg viewBox="0 0 20 34" className="pointer-events-none absolute -bottom-6 left-1 h-8 w-5" aria-hidden="true" focusable="false">
           <line x1="10" y1="0" x2="10" y2="14" stroke="#a9a3b8" strokeWidth="1" />
           <rect x="8" y="12" width="4" height="3" rx="1" fill="#8a6a24" />
           <circle cx="10" cy="23" r="8" fill="#d4af6a" />

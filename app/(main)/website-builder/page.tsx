@@ -183,11 +183,11 @@ function PricingCard({ plan, cycle, index, onSelect }: { plan: Plan; cycle: Cycl
             <span className={`text-4xl font-black leading-none ${plan.best ? "text-white" : "text-[#6B21A8]"}`}>
               ${price === 0 ? "0" : price.toFixed(2)}
             </span>
-            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-300" : "text-gray-400"}`}>
+            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-300" : "text-gray-600"}`}>
               /mo
             </span>
           </div>
-          <p className={`text-xs mt-1 ${plan.best ? "text-purple-300" : "text-gray-400"}`}>
+          <p className={`text-xs mt-1 ${plan.best ? "text-purple-300" : "text-gray-600"}`}>
             {plan.note}
           </p>
         </div>
@@ -280,11 +280,11 @@ function PricingSection() {
           ))}
         </div>
 
-        <motion.p className="text-center text-sm text-gray-400 mt-8"
+        <motion.p className="text-center text-sm text-gray-600 mt-8"
           initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
           transition={{ delay: 0.5 }}>
           All plans include free SSL and mobile responsive design ·{" "}
-          <Link href="/hosting" className="text-[#6B21A8] hover:underline">Free with any hosting plan</Link>
+          <Link href="/hosting" className="text-[#6B21A8] underline underline-offset-2 hover:no-underline">Free with any hosting plan</Link>
         </motion.p>
       </div>
     </section>
@@ -457,7 +457,7 @@ function TemplatesSection() {
               <div className="px-4 py-3 flex items-center justify-between">
                 <div>
                   <p className="font-black text-gray-900 text-sm">{t.name}</p>
-                  <p className="text-xs text-gray-400">{t.category}</p>
+                  <p className="text-xs text-gray-600">{t.category}</p>
                 </div>
                 <span className="text-xs px-3 py-1.5 bg-[#6B21A8] text-white font-semibold rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   Use Template

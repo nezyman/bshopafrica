@@ -3,6 +3,9 @@ import "./globals.css";
 import SupportChat from "@/components/SupportChat";
 import ReferralCapture from "@/components/ReferralCapture";
 import ToastHost from "@/components/ToastHost";
+import SkipLink from "@/components/accessibility/SkipLink";
+import MotionProvider from "@/components/accessibility/MotionProvider";
+import { PRE_PAINT_SCRIPT } from "@/components/accessibility/prefs";
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "https://bshopafrica.com";
 
@@ -45,12 +48,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className="antialiased" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col">
-        {children}
-        <ReferralCapture />
-        <ToastHost />
-        <SupportChat />
+        <SkipLink />
+        <MotionProvider>
+          {children}
+          <ReferralCapture />
+          <ToastHost />
+          <SupportChat />
+        </MotionProvider>
       </body>
     </html>
   );

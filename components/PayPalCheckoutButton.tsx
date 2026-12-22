@@ -34,17 +34,13 @@ function loadPaypalScript(currency: string): Promise<void> {
   return scriptPromise;
 }
 
-/** Renders the PayPal Buttons widget for a single WHMCS invoice. Payment happens
- *  entirely on-site via PayPal's JS SDK — createOrder/capture both call our own
- *  API routes, which talk to PayPal's REST API server-side and mark the WHMCS
- *  invoice paid on success. Nothing here ever redirects to WHMCS. */
 export function PayPalCheckoutButton({
   invoiceId, amountUSD, orderIds, invoiceAmount, discountAmount, promoCode, onSuccess, onError,
 }: {
   invoiceId:  number;
   amountUSD:  number;
-  orderIds?:  number[]; // secondary WHMCS orders to accept on success (new-order checkout only)
-  invoiceAmount?:  number; // full invoice amount before discount (renewals) — see lib/pawapay-store.ts
+  orderIds?:  number[];
+  invoiceAmount?:  number;
   discountAmount?: number;
   promoCode?:      string;
   onSuccess:  () => void;
@@ -92,14 +88,13 @@ export function PayPalCheckoutButton({
       .catch((e: unknown) => onError(e instanceof Error ? e.message : "Failed to load PayPal"));
 
     return () => { cancelled = true; };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [invoiceId, amountUSD]);
 
   return (
-    <div>
+    <div role="region" aria-label="PayPal checkout">
       {!loaded && (
-        <div className="flex items-center justify-center gap-2 py-6 text-sm text-gray-400">
-          <span className="animate-spin inline-block w-4 h-4 border-2 border-gray-300 border-t-gray-500 rounded-full" />
+        <div role="status" aria-live="polite" className="flex items-center justify-center gap-2 py-6 text-sm text-gray-600">
+          <span aria-hidden="true" className="animate-spin inline-block w-4 h-4 border-2 border-gray-300 border-t-gray-500 rounded-full" />
           Loading PayPal…
         </div>
       )}

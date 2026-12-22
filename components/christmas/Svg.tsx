@@ -230,7 +230,7 @@ export function Snowflake({
 
 export function SnowflakeIcon({ className, color = "currentColor" }: { className?: string; color?: string }) {
   return (
-    <svg viewBox="-12 -12 24 24" className={className} aria-hidden="true">
+    <svg viewBox="-12 -12 24 24" className={className} aria-hidden="true" focusable="false">
       <Snowflake cx={0} cy={0} size={10} color={color} />
     </svg>
   );
@@ -246,7 +246,7 @@ export function Sparkle({
   color?: string;
 }) {
   return (
-    <svg viewBox="-10 -10 20 20" className={`xmas-sparkle ${className ?? ""}`} style={style} aria-hidden="true">
+    <svg viewBox="-10 -10 20 20" className={`xmas-sparkle ${className ?? ""}`} style={style} aria-hidden="true" focusable="false">
       <path d="M0-9Q0 0 9 0Q0 0 0 9Q0 0-9 0Q0 0 0-9Z" fill={color} />
     </svg>
   );
@@ -254,7 +254,7 @@ export function Sparkle({
 
 export function SantaHat({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 48 40" className={className} aria-hidden="true">
+    <svg viewBox="0 0 48 40" className={className} aria-hidden="true" focusable="false">
       <path
         d="M6 30C8 14 20 4 34 7C37 8 39 11 38 15C36 22 40 27 44 31Z"
         fill="#d62d3e"
@@ -271,7 +271,7 @@ export function SantaHat({ className }: { className?: string }) {
 
 export function Holly({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 32" className={className} aria-hidden="true">
+    <svg viewBox="0 0 40 32" className={className} aria-hidden="true" focusable="false">
       <path d="M20 22C14 14 6 14 2 18C8 24 16 26 20 22Z" fill="#2f6a41" />
       <path d="M20 22C26 14 34 14 38 18C32 24 24 26 20 22Z" fill="#3d8554" />
       <path d="M20 20C18 12 22 4 28 2C30 8 26 16 20 20Z" fill="#2f6a41" />
@@ -287,7 +287,7 @@ export function Holly({ className }: { className?: string }) {
 
 export function GiftIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
       <rect x="4" y="13" width="24" height="16" rx="2" fill="#c7243a" />
       <rect x="3" y="9" width="26" height="6" rx="2" fill="#dc3a4e" />
       <rect x="14" y="9" width="4" height="20" fill="#f1d38a" />
@@ -299,7 +299,7 @@ export function GiftIcon({ className }: { className?: string }) {
 
 export function TreeIcon({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 28" className={className} aria-hidden="true">
+    <svg viewBox="0 0 24 28" className={className} aria-hidden="true" focusable="false">
       <path d="M12 2L18 10H15L20 17H16L22 24H2L8 17H4L9 10H6L12 2Z" fill="#3d8554" />
       <path d="M12 2L15 6L12 9L9 6Z" fill="#5fae78" opacity={0.7} />
       <rect x="10.5" y="24" width="3" height="3" fill="#6b4a32" />
@@ -313,7 +313,7 @@ export function TreeIcon({ className }: { className?: string }) {
 
 export function GoldSprig({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 32" className={className} aria-hidden="true">
+    <svg viewBox="0 0 40 32" className={className} aria-hidden="true" focusable="false">
       <path d="M4 28C12 24 18 16 22 6" stroke="#d4af6a" strokeWidth={1.6} fill="none" strokeLinecap="round" />
       <circle cx="22" cy="6" r="2.2" fill="#e8c978" />
       <circle cx="14" cy="18" r="2" fill="#6b21a8" />
@@ -341,7 +341,7 @@ export function Garland({
   const seedBase = mirror ? 211 : 101;
 
   return (
-    <svg viewBox="0 0 380 190" className={`overflow-visible ${className ?? ""}`} aria-hidden="true">
+    <svg viewBox="0 0 380 190" className={`overflow-visible ${className ?? ""}`} aria-hidden="true" focusable="false">
       <g transform={mirror ? "translate(380 0) scale(-1 1)" : undefined}>
         <PineBranch path={droop} samples={9} length={24} scaleFrom={1} scaleTo={0.7} seed={seedBase + 3} />
         <PineBranch path={bough} samples={44} length={32} scaleFrom={1.25} scaleTo={0.55} seed={seedBase} />
@@ -375,7 +375,7 @@ export function StripSprig({ className }: { className?: string }) {
   const branch: Bezier = [[-6, 18], [40, 16], [90, 10], [150, 14]];
   const sub: Bezier = [[20, 18], [44, 26], [70, 28], [96, 26]];
   return (
-    <svg viewBox="0 0 160 32" className={`overflow-hidden ${className ?? ""}`} aria-hidden="true">
+    <svg viewBox="0 0 160 32" className={`overflow-hidden ${className ?? ""}`} aria-hidden="true" focusable="false">
       <PineBranch
         path={sub}
         samples={10}
@@ -438,7 +438,7 @@ export function FooterSwag({ className }: { className?: string }) {
       viewBox={`0 0 ${width} 40`}
       preserveAspectRatio="xMidYMin slice"
       className={className}
-      aria-hidden="true"
+      aria-hidden="true" focusable="false"
     >
       <path d={rope} fill="none" stroke="#2f6a41" strokeWidth={3.4} strokeLinecap="round" />
       <path d={rope} fill="none" stroke="#6fb184" strokeWidth={1} strokeDasharray="2 9" strokeLinecap="round" opacity={0.8} />

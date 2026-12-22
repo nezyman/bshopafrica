@@ -71,7 +71,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
           <div className="bg-[#6B21A8] text-white text-sm px-3.5 py-2.5 rounded-2xl rounded-br-sm shadow-sm whitespace-pre-wrap break-words">
             {msg.content}
           </div>
-          <p className="text-[10px] text-gray-400 mt-1 text-right pr-1">{formatTime(msg.ts)}</p>
+          <p className="text-[10px] text-gray-600 mt-1 text-right pr-1">{formatTime(msg.ts)}</p>
         </div>
       </div>
     );
@@ -85,7 +85,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
           isAgent ? "bg-blue-100 text-blue-600" : "bg-gray-100 text-gray-500"
         }`}
       >
-        <Headset className="w-3.5 h-3.5" />
+        <Headset aria-hidden="true" className="w-3.5 h-3.5" />
       </div>
       <div className="max-w-[75%]">
         {isAgent && msg.agentName && <p className="text-[11px] font-bold text-blue-600 mb-0.5 ml-1">{msg.agentName}</p>}
@@ -96,7 +96,7 @@ function MessageBubble({ msg }: { msg: ChatMessage }) {
         >
           {msg.content}
         </div>
-        <p className="text-[10px] text-gray-400 mt-1 ml-1">{formatTime(msg.ts)}</p>
+        <p className="text-[10px] text-gray-600 mt-1 ml-1">{formatTime(msg.ts)}</p>
       </div>
     </div>
   );
@@ -115,6 +115,9 @@ export default function SupportChat() {
   const [guestName, setGuestName] = useState("");
   const [guestKnown, setGuestKnown] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
 
   const loggedIn = typeof window !== "undefined" && isLoggedIn();
 
@@ -129,7 +132,6 @@ export default function SupportChat() {
     saveState(id, [], "active");
   }, []);
 
-  // Bootstrap session id + cached transcript
   useEffect(() => {
     if (typeof window === "undefined") return;
     let id = localStorage.getItem(SESSION_KEY);
@@ -140,8 +142,6 @@ export default function SupportChat() {
     const { messages: cached, status: cachedStatus } = loadState(id);
 
     if (cachedStatus === "closed") {
-      // Don't resurrect a conversation the client or an agent already closed —
-      // start fresh, exactly as if no session existed.
       id = uuid();
       localStorage.setItem(SESSION_KEY, id);
       setSessionId(id);
@@ -161,10 +161,24 @@ export default function SupportChat() {
     }
   }, []);
 
-  // Always scroll to the bottom when a new message arrives (or the widget opens).
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, open]);
+
+  useEffect(() => {
+    if (open) {
+      wasOpen.current = true;
+      const id = window.setTimeout(() => {
+        const target = panelRef.current?.querySelector<HTMLElement>("textarea, input");
+        (target ?? panelRef.current)?.focus();
+      }, 50);
+      return () => window.clearTimeout(id);
+    }
+    if (wasOpen.current) {
+      wasOpen.current = false;
+      launcherRef.current?.focus();
+    }
+  }, [open, guestKnown]);
 
   const persist = useCallback((next: ChatMessage[], nextStatus: ChatStatus) => {
     if (!sessionId) return;
@@ -173,7 +187,6 @@ export default function SupportChat() {
     saveState(sessionId, next, nextStatus);
   }, [sessionId]);
 
-  // Poll for support-team replies once escalated
   useEffect(() => {
     if (!sessionId || status !== "escalated") return;
     const poll = async () => {
@@ -190,7 +203,6 @@ export default function SupportChat() {
         }
         if (json.status && json.status !== status) setStatus(json.status);
       } catch {
-        /* silent — retry next interval */
       }
     };
     poll();
@@ -203,8 +215,6 @@ export default function SupportChat() {
     if (!open) setUnread(0);
   };
 
-  // Lets other pages open the widget programmatically, e.g. a "Chat With Us" CTA:
-  // window.dispatchEvent(new Event("bshop_open_chat"))
   useEffect(() => {
     const openWidget = () => { setOpen(true); setUnread(0); };
     window.addEventListener("bshop_open_chat", openWidget);
@@ -221,7 +231,6 @@ export default function SupportChat() {
         body: JSON.stringify({ sessionId }),
       });
     } catch {
-      /* best-effort — reset locally regardless */
     }
     startNewConversation();
   };
@@ -289,51 +298,63 @@ export default function SupportChat() {
   const inputPlaceholder = status === "escalated" ? "Message support team…" : "Type a message…";
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div
+      role="region"
+      aria-label="Support chat"
+      className="fixed bottom-6 right-6 z-50"
+      onKeyDown={e => { if (e.key === "Escape" && open) { e.stopPropagation(); setOpen(false); } }}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
+            id="support-chat-panel"
+            ref={panelRef}
+            role="dialog"
+            aria-label="Support chat"
+            tabIndex={-1}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
             className="absolute bottom-[72px] right-0 w-[350px] h-[500px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col overflow-hidden"
           >
-            {/* Header */}
             <div className="bg-[#6B21A8] px-4 py-3.5 flex items-center gap-3 shrink-0">
               <div className="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center">
-                <Headset className="w-5 h-5 text-white" />
+                <Headset aria-hidden="true" className="w-5 h-5 text-white" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-white font-bold text-sm leading-tight">BShop Support</p>
-                <p className="text-white/70 text-xs flex items-center gap-1.5">
-                  <span>{statusEmoji}</span>
+                <p className="text-white/90 text-xs flex items-center gap-1.5">
+                  <span aria-hidden="true">{statusEmoji}</span>
                   {statusLabel}
                 </p>
               </div>
-              <button onClick={endChat} aria-label="End chat" title="End chat" className="text-white/80 hover:text-white p-1">
-                <LogOut className="w-4 h-4" />
+              <button type="button" onClick={endChat} aria-label="End chat" title="End chat" className="text-white/80 hover:text-white p-1 min-h-6 min-w-6">
+                <LogOut aria-hidden="true" className="w-4 h-4" />
               </button>
-              <button onClick={toggleOpen} aria-label="Close chat" className="text-white/80 hover:text-white p-1">
-                <X className="w-5 h-5" />
+              <button type="button" onClick={toggleOpen} aria-label="Close chat" className="text-white/80 hover:text-white p-1 min-h-6 min-w-6">
+                <X aria-hidden="true" className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Body */}
             {!loggedIn && !guestKnown ? (
               <div className="flex-1 flex flex-col justify-center px-6 py-8">
                 <p className="text-sm font-semibold text-black mb-1">Let&apos;s get started</p>
-                <p className="text-xs text-gray-500 mb-4">What&apos;s your email so we can help you better?</p>
+                <p className="text-xs text-gray-600 mb-4">What&apos;s your email so we can help you better?</p>
                 <form onSubmit={submitGuestInfo} className="space-y-2.5">
+                  <label htmlFor="chat-guest-email" className="sr-only">Email address</label>
                   <input
+                    id="chat-guest-email" autoComplete="email"
                     type="email" required value={guestEmail} onChange={e => setGuestEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-200 outline-none focus:border-[#6B21A8]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-500 placeholder:text-gray-600 outline-none focus:border-[#6B21A8]"
                   />
+                  <label htmlFor="chat-guest-name" className="sr-only">Your name (optional)</label>
                   <input
+                    id="chat-guest-name" autoComplete="name"
                     type="text" value={guestName} onChange={e => setGuestName(e.target.value)}
                     placeholder="Your name (optional)"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-200 outline-none focus:border-[#6B21A8]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-gray-500 placeholder:text-gray-600 outline-none focus:border-[#6B21A8]"
                   />
                   <button type="submit" className="w-full py-2.5 bg-[#6B21A8] text-white text-sm font-bold rounded-xl hover:bg-[#581c87]">
                     Start chat
@@ -342,11 +363,11 @@ export default function SupportChat() {
               </div>
             ) : (
               <>
-                <div className="flex-1 overflow-y-auto px-4 py-4 bg-gray-50/50">
+                <div role="log" aria-live="polite" aria-relevant="additions" aria-label="Chat messages" tabIndex={0} className="flex-1 overflow-y-auto px-4 py-4 bg-gray-50/50">
                   {messages.length === 0 && (
                     <div className="flex justify-start mb-3 gap-2">
                       <div className="w-7 h-7 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center shrink-0">
-                        <Headset className="w-3.5 h-3.5" />
+                        <Headset aria-hidden="true" className="w-3.5 h-3.5" />
                       </div>
                       <div className="bg-gray-100 text-gray-800 text-sm px-3.5 py-2.5 rounded-2xl rounded-bl-sm max-w-[75%]">
                         Hi{loggedIn && typeof window !== "undefined" && localStorage.getItem(AUTH_KEYS.clientFirst) ? `, ${localStorage.getItem(AUTH_KEYS.clientFirst)}` : ""}! How can I help you today?
@@ -355,22 +376,22 @@ export default function SupportChat() {
                   )}
                   {messages.map(m => <MessageBubble key={m.id} msg={m} />)}
                   {sending && (
-                    <div className="flex items-center gap-1.5 ml-9 mb-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:-0.2s]" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce" />
-                      <span className="w-1.5 h-1.5 rounded-full bg-gray-300 animate-bounce [animation-delay:0.2s]" />
+                    <div aria-hidden="true" className="flex items-center gap-1.5 ml-9 mb-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce [animation-delay:-0.2s]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-gray-500 animate-bounce [animation-delay:0.2s]" />
                     </div>
                   )}
-                  {/* Scroll anchor — always keep this in view so new messages read from the top down. */}
                   <div ref={messagesEndRef} />
                 </div>
+                <p role="status" aria-live="polite" className="sr-only">{sending ? "Support is typing" : ""}</p>
 
                 {status === "offline" ? (
-                  <div className="px-4 py-3 bg-amber-50 border-t border-amber-100 text-xs text-amber-700">
+                  <div role="status" className="px-4 py-3 bg-amber-50 border-t border-amber-100 text-xs text-amber-800">
                     We&apos;re having trouble connecting. Leave a message and we&apos;ll get back to you by email.
                   </div>
                 ) : status === "closed" ? (
-                  <div className="px-4 py-3 border-t border-gray-100 text-xs text-gray-500 text-center space-y-2">
+                  <div className="px-4 py-3 border-t border-gray-100 text-xs text-gray-600 text-center space-y-2">
                     <p>This conversation has been closed by our support team. Start a new chat if you need more help.</p>
                     <button
                       onClick={startNewConversation}
@@ -383,17 +404,19 @@ export default function SupportChat() {
 
                 {status !== "closed" && (
                   <div className="border-t border-gray-100 px-3 py-3 flex items-end gap-2 shrink-0">
+                    <label htmlFor="chat-message-input" className="sr-only">Message</label>
                     <textarea
+                      id="chat-message-input"
                       value={input} onChange={e => setInput(e.target.value)} onKeyDown={onKeyDown}
                       rows={1} placeholder={inputPlaceholder}
-                      className="flex-1 resize-none px-3.5 py-2.5 text-sm rounded-xl border border-gray-200 outline-none focus:border-[#6B21A8] max-h-24"
+                      className="flex-1 resize-none px-3.5 py-2.5 text-sm rounded-xl border border-gray-500 placeholder:text-gray-600 outline-none focus:border-[#6B21A8] max-h-24"
                     />
                     <button
                       onClick={send} disabled={!input.trim() || sending}
                       aria-label="Send message"
                       className="w-10 h-10 shrink-0 rounded-xl bg-[#6B21A8] text-white flex items-center justify-center hover:bg-[#581c87] disabled:opacity-40"
                     >
-                      <Send className="w-4 h-4" />
+                      <Send aria-hidden="true" className="w-4 h-4" />
                     </button>
                   </div>
                 )}
@@ -404,8 +427,12 @@ export default function SupportChat() {
       </AnimatePresence>
 
       <motion.button
+        ref={launcherRef}
+        type="button"
         onClick={toggleOpen}
-        aria-label={open ? "Close support chat" : "Open support chat"}
+        aria-label={!open && unread > 0 ? `Support chat, ${unread} unread` : "Support chat"}
+        aria-expanded={open}
+        aria-controls="support-chat-panel"
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
         className="relative w-14 h-14 bg-[#6B21A8] hover:bg-[#581c87] rounded-full flex items-center justify-center shadow-[0_4px_20px_rgba(107,33,168,0.45)] transition-colors"
@@ -413,16 +440,16 @@ export default function SupportChat() {
         <AnimatePresence mode="wait" initial={false}>
           {open ? (
             <motion.span key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-              <X className="w-6 h-6 text-white" />
+              <X aria-hidden="true" className="w-6 h-6 text-white" />
             </motion.span>
           ) : (
             <motion.span key="open" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-              <MessageCircle className="w-6 h-6 text-white" />
+              <MessageCircle aria-hidden="true" className="w-6 h-6 text-white" />
             </motion.span>
           )}
         </AnimatePresence>
         {!open && unread > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white">
+          <span aria-hidden="true" className="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center border-2 border-white">
             {unread > 9 ? "9+" : unread}
           </span>
         )}

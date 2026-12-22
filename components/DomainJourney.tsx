@@ -73,7 +73,7 @@ function SearchStep() {
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 400 }}
-              className="ml-auto px-3 py-1.5 bg-green-500 text-white text-xs font-bold rounded-full"
+              className="ml-auto px-3 py-1.5 bg-green-700 text-white text-xs font-bold rounded-full"
             >
               Available!
             </motion.span>
@@ -191,7 +191,7 @@ function LiveStep() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ delay: 0.3, type: "spring", stiffness: 400 }}
-                className="px-2.5 py-1 bg-green-500 text-white text-xs font-bold rounded-full"
+                className="px-2.5 py-1 bg-green-700 text-white text-xs font-bold rounded-full"
               >
                 Active
               </motion.span>
@@ -261,7 +261,7 @@ export function DomainJourney() {
                 </span>
                 <div>
                   <h3 className="font-black text-gray-900 text-lg">{step.title}</h3>
-                  <p className="text-xs text-gray-400">{step.subtitle}</p>
+                  <p className="text-xs text-gray-600">{step.subtitle}</p>
                 </div>
               </div>
               {step.content}

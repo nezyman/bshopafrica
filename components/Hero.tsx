@@ -35,11 +35,11 @@ function HostingBadge({ className, festive }: { className: string; festive?: boo
       transition={{ delay: 1.7, duration: 0.6 }}
     >
       <div className="w-9 h-9 rounded-full bg-purple-100 flex items-center justify-center text-[#6B21A8]">
-        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <svg aria-hidden="true" focusable="false" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
       </div>
       <div>
-        <p className="text-xs text-gray-400 font-medium">Hosting from</p>
-        <p className="text-sm font-bold text-black">$8<span className="text-gray-400 font-normal">/mo</span></p>
+        <p className="text-xs text-gray-600 font-medium">Hosting from</p>
+        <p className="text-sm font-bold text-black">$8<span className="text-gray-600 font-normal">/mo</span></p>
       </div>
       {festive && <HeroBadgeFestive kind="hosting" />}
     </motion.div>
@@ -54,9 +54,9 @@ function UptimeBadge({ className, festive }: { className: string; festive?: bool
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 2.0, duration: 0.6 }}
     >
-      <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <svg aria-hidden="true" focusable="false" className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
       <div>
-        <p className="text-xs text-purple-300 font-medium">Performance</p>
+        <p className="text-xs text-purple-200 font-medium">Performance</p>
         <p className="text-sm font-bold text-white">99.9% Uptime</p>
       </div>
       {festive && <HeroBadgeFestive kind="uptime" />}
@@ -167,12 +167,14 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
+      aria-labelledby="hero-heading"
       onMouseMove={onMouseMove}
       /* pt accounts for 32 px bar + 64 px header */
       className="relative min-h-screen bg-white flex items-center overflow-hidden pt-24"
     >
       {/* subtle grid overlay */}
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
           backgroundImage:
@@ -195,6 +197,7 @@ export default function Hero() {
           <div className="space-y-8 text-center lg:text-left">
             {xmas && <HolidayPill />}
             <motion.h1
+              id="hero-heading"
               className="text-5xl sm:text-6xl lg:text-7xl font-black text-black leading-[1.08] tracking-tight"
               variants={containerVariants}
               initial="hidden"
@@ -246,21 +249,21 @@ export default function Hero() {
 
             {/* Trust badges */}
             <motion.div
-              className="flex items-center gap-6 justify-center lg:justify-start text-sm text-gray-400"
+              className="flex items-center gap-6 justify-center lg:justify-start text-sm text-gray-600"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.9, duration: 0.6 }}
             >
               <span className="flex items-center gap-1.5">
-                <span className="text-green-500">✓</span> Free SSL
+                <span aria-hidden="true" className="text-green-700">✓</span> Free SSL
                 {xmas && <TrustSparkle />}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="text-green-500">✓</span> 99.9% Uptime
+                <span aria-hidden="true" className="text-green-700">✓</span> 99.9% Uptime
                 {xmas && <TrustSparkle delay={0.9} />}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="text-green-500">✓</span> 24/7 Support
+                <span aria-hidden="true" className="text-green-700">✓</span> 24/7 Support
                 {xmas && <TrustSparkle delay={1.8} />}
               </span>
             </motion.div>
@@ -280,7 +283,7 @@ export default function Hero() {
               >
                 <Image
                   src="/christmas/hero-gifts.webp"
-                  alt="Chess king surrounded by festive gifts"
+                  alt="Chess king among festive gifts"
                   width={900}
                   height={600}
                   className="w-full h-auto object-contain"
@@ -305,6 +308,7 @@ export default function Hero() {
           >
             {/* breathing glow orb */}
             <div
+              aria-hidden="true"
               className="orb-breathe absolute w-[380px] h-[380px] rounded-full"
               style={{
                 background:
@@ -320,7 +324,7 @@ export default function Hero() {
             >
               <Image
                 src="/The-BShop-Website-images-alone-04.png"
-                alt="The B.Shop - web hosting for Africa"
+                alt="The B.Shop chess king logo"
                 width={580}
                 height={580}
                 className="w-full max-w-[480px] lg:max-w-[560px] h-auto object-contain drop-shadow-2xl"
@@ -339,7 +343,7 @@ export default function Hero() {
       </div>
 
       {/* bottom gradient fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/80 to-transparent pointer-events-none" />
+      <div aria-hidden="true" className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white/80 to-transparent pointer-events-none" />
     </section>
   );
 }

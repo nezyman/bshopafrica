@@ -2,7 +2,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <h1 className="text-3xl sm:text-4xl font-black text-black mb-2">{title}</h1>
-      <p className="text-sm text-gray-400 mb-10">Last updated: {updated}</p>
+      <p className="text-sm text-gray-600 mb-10">Last updated: {updated}</p>
       <div className="space-y-8">{children}</div>
     </div>
   );

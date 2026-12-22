@@ -88,7 +88,7 @@ function RegisterTab() {
         <span className="w-3 h-3 rounded-full bg-red-500/80" />
         <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
         <span className="w-3 h-3 rounded-full bg-green-500/80" />
-        <div className="flex-1 mx-3 px-3 py-1 bg-[#0d0d0d] rounded text-xs text-gray-500 font-mono">
+        <div className="flex-1 mx-3 px-3 py-1 bg-[#0d0d0d] rounded text-xs text-gray-400 font-mono">
           thebshop.com/domains
         </div>
         <div className="relative">
@@ -117,7 +117,7 @@ function RegisterTab() {
             {typed}
             {phase === 0 && <span className="inline-block w-0.5 h-4 bg-purple-400 align-text-bottom animate-pulse ml-px" />}
           </span>
-          <span className="text-xs text-gray-500 border border-white/20 rounded px-2 py-0.5 flex-shrink-0">
+          <span className="text-xs text-gray-400 border border-white/30 rounded px-2 py-0.5 flex-shrink-0">
             .com
           </span>
           <div className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex-shrink-0 transition-colors ${
@@ -206,7 +206,7 @@ function HostingTab() {
         <span className="w-3 h-3 rounded-full bg-red-500/80" />
         <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
         <span className="w-3 h-3 rounded-full bg-green-500/80" />
-        <span className="ml-3 text-xs text-gray-500 font-mono">server-provisioning</span>
+        <span className="ml-3 text-xs text-gray-400 font-mono">server-provisioning</span>
         <span className="ml-auto text-xs text-gray-600">{pct}%</span>
       </div>
 

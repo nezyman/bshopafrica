@@ -333,10 +333,10 @@ export default function TransferDemo() {
                   }
                 </motion.span>
                 <div className="flex-1 min-w-0">
-                  <p className={`font-semibold text-sm ${step === i ? "text-purple-300" : step > i ? "text-green-400" : "text-gray-500"}`}>
+                  <p className={`font-semibold text-sm ${step === i ? "text-purple-300" : step > i ? "text-green-400" : "text-gray-400"}`}>
                     {s.label}
                   </p>
-                  <p className="text-xs text-gray-600">{s.time}</p>
+                  <p className="text-xs text-gray-400">{s.time}</p>
                 </div>
                 {step === i && (
                   <motion.span
@@ -362,7 +362,7 @@ export default function TransferDemo() {
               <span className="w-3 h-3 rounded-full bg-red-500/80" />
               <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
               <span className="w-3 h-3 rounded-full bg-green-500/80" />
-              <span className="ml-3 text-xs text-gray-500 font-mono">transfer-automation.log</span>
+              <span className="ml-3 text-xs text-gray-400 font-mono">transfer-automation.log</span>
             </div>
 
             <div className="p-5 min-h-[260px]">

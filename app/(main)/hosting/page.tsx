@@ -305,11 +305,11 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
             <span ref={priceRef} className={`text-5xl font-black leading-none ${plan.best ? "text-white" : "text-[#6B21A8]"}`}>
               ${priceCount}
             </span>
-            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-300" : "text-gray-400"}`}>
+            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-300" : "text-gray-600"}`}>
               /month
             </span>
           </div>
-          <p className={`text-sm mt-1 ${plan.best ? "text-purple-200" : "text-gray-400"}`}>
+          <p className={`text-sm mt-1 ${plan.best ? "text-purple-200" : "text-gray-600"}`}>
             ${plan.yearly}/year billed annually
           </p>
         </div>
@@ -380,7 +380,7 @@ function PlansSection() {
         </div>
 
         <motion.p
-          className="mt-10 text-center text-sm text-gray-400"
+          className="mt-10 text-center text-sm text-gray-600"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -418,7 +418,7 @@ function ComparisonTable() {
           transition={{ duration: 0.7, ease: EASE }}
           className="rounded-2xl overflow-hidden shadow-xl border border-gray-200"
         >
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison table, scrollable">
             <table className="w-full text-sm min-w-[540px]">
               <thead>
                 <tr>

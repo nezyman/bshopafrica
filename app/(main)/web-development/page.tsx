@@ -286,7 +286,7 @@ function PackageCard({ pkg, index }: { pkg: Package; index: number }) {
             <span ref={priceRef} className={`text-4xl sm:text-5xl font-black leading-none ${pkg.best ? "text-white" : "text-[#6B21A8]"}`}>
               ${priceCount.toLocaleString()}
             </span>
-            <span className={`mb-1 text-sm font-medium ${pkg.best ? "text-purple-300" : "text-gray-400"}`}>
+            <span className={`mb-1 text-sm font-medium ${pkg.best ? "text-purple-300" : "text-gray-600"}`}>
               USD
             </span>
           </div>
@@ -362,7 +362,7 @@ function PackagesSection() {
         </div>
 
         <motion.p
-          className="mt-10 text-center text-sm text-gray-400"
+          className="mt-10 text-center text-sm text-gray-600"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -405,7 +405,7 @@ function ProcessSection() {
               transition={{ delay: i * 0.12, duration: 0.65, ease: EASE }}
               className="relative bg-white rounded-2xl p-6 border border-gray-100 shadow-md"
             >
-              <span className="text-4xl font-black text-purple-100">{step.n}</span>
+              <span className="text-4xl font-black text-purple-500">{step.n}</span>
               <h3 className="text-base font-bold text-black mt-2 mb-2">{step.title}</h3>
               <p className="text-sm text-gray-500 leading-relaxed">{step.desc}</p>
               {i < PROCESS_STEPS.length - 1 && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 const ITEMS = [
   {
@@ -42,6 +42,9 @@ function AccordionItem({
   index: number;
 }) {
   const [open, setOpen] = useState(index === 0);
+  const reduce = useReducedMotion();
+  const btnId = `faq-trigger-${index}`;
+  const panelId = `faq-panel-${index}`;
 
   return (
     <motion.div
@@ -55,9 +58,14 @@ function AccordionItem({
           : "border-white/10 bg-white/5"
       }`}
     >
+      <h3>
       <button
+        type="button"
+        id={btnId}
+        aria-expanded={open}
+        aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#ad8ae0]"
       >
         <span
           className={`font-semibold text-sm sm:text-base leading-snug transition-colors duration-200 ${
@@ -67,8 +75,9 @@ function AccordionItem({
           {item.q}
         </span>
         <motion.span
+          aria-hidden="true"
           animate={{ rotate: open ? 45 : 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: reduce ? 0 : 0.25 }}
           className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xl font-light leading-none transition-colors duration-200 ${
             open ? "bg-[#6B21A8] text-white" : "bg-white/10 text-white"
           }`}
@@ -76,15 +85,19 @@ function AccordionItem({
           +
         </motion.span>
       </button>
+      </h3>
 
       <AnimatePresence initial={false}>
         {open && (
           <motion.div
             key="content"
+            id={panelId}
+            role="region"
+            aria-labelledby={btnId}
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
             <p className="px-6 pb-5 text-sm sm:text-base text-gray-600 leading-relaxed">
@@ -99,7 +112,7 @@ function AccordionItem({
 
 export default function FAQ() {
   return (
-    <section className="bg-[#6B21A8] py-16 px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="faq-heading" className="bg-[#6B21A8] py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_360px] gap-14 items-start">
 
@@ -115,7 +128,7 @@ export default function FAQ() {
               <span className="inline-block px-4 py-1.5 bg-white/15 text-white text-xs font-semibold tracking-widest rounded-full uppercase mb-4">
                 FAQ
               </span>
-              <h2 className="text-4xl sm:text-5xl font-black text-white leading-tight">
+              <h2 id="faq-heading" className="text-4xl sm:text-5xl font-black text-white leading-tight">
                 Questions?<br />We&apos;ve got answers.
               </h2>
               <p className="mt-4 text-purple-200 text-base">
@@ -141,12 +154,12 @@ export default function FAQ() {
           <div className="animate-float" style={{ willChange: "transform" }}>
             <div className="bg-white rounded-3xl p-8 shadow-2xl">
               <div className="w-14 h-14 rounded-2xl bg-purple-100 flex items-center justify-center text-[#6B21A8] mb-6">
-                <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg aria-hidden="true" focusable="false" className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </div>
               <h3 className="text-xl font-black text-black mb-2">
                 Still have questions?
               </h3>
-              <p className="text-gray-500 text-sm mb-6 leading-relaxed">
+              <p className="text-gray-600 text-sm mb-6 leading-relaxed">
                 Our friendly support team is available 24/7 to help you get
                 online. Don&apos;t hesitate to reach out.
               </p>

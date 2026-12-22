@@ -40,10 +40,6 @@ function ImpersonateInner() {
         const { id, email, firstname, lastname, fullname } = json.client;
         setName(fullname || firstname || "client");
 
-        // setAuth() (not raw localStorage writes) so the previously-impersonated
-        // (or previously logged-in) client's cached notifications get cleared —
-        // an admin switching between impersonated clients on the same browser is
-        // exactly the scenario this guards against.
         setAuth(id, firstname, lastname, email, json.sessionToken);
 
         setTimeout(() => router.replace("/dashboard"), 1000);
@@ -56,7 +52,8 @@ function ImpersonateInner() {
   if (status === "unauthorized") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <p className="text-red-600 font-bold text-lg">Unauthorized</p>
+        <h1 className="sr-only">Sign in as client</h1>
+        <p role="alert" className="text-red-700 font-bold text-lg">Unauthorized</p>
       </div>
     );
   }
@@ -64,7 +61,8 @@ function ImpersonateInner() {
   if (status === "error") {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
-        <p className="text-red-600 font-semibold">Could not log in as this client.</p>
+        <h1 className="sr-only">Sign in as client</h1>
+        <p role="alert" className="text-red-700 font-semibold">Could not log in as this client.</p>
       </div>
     );
   }
@@ -72,8 +70,9 @@ function ImpersonateInner() {
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <div className="flex flex-col items-center gap-4 text-center">
-        <div className="w-10 h-10 rounded-full border-4 border-[#6B21A8] border-t-transparent animate-spin" />
-        <p className="text-gray-600 font-medium">Logging in as {name}…</p>
+        <h1 className="sr-only">Sign in as client</h1>
+        <div aria-hidden="true" className="w-10 h-10 rounded-full border-4 border-[#6B21A8] border-t-transparent animate-spin" />
+        <p role="status" aria-live="polite" className="text-gray-600 font-medium">Logging in as {name}…</p>
       </div>
     </div>
   );

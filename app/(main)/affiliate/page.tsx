@@ -167,7 +167,7 @@ function HowItWorksSection() {
               <div className="w-16 h-16 rounded-2xl bg-[#6B21A8] text-white flex items-center justify-center relative z-10 shadow-lg">
                 {step.icon}
               </div>
-              <span className="text-xs font-black text-purple-300 tracking-widest">STEP {step.number}</span>
+              <span className="text-xs font-black text-purple-700 tracking-widest">STEP {step.number}</span>
               <h3 className="font-black text-gray-900 text-xl">{step.title}</h3>
               <p className="text-sm text-gray-500 leading-relaxed max-w-xs">{step.desc}</p>
             </motion.div>

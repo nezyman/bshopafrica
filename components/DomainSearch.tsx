@@ -280,7 +280,7 @@ export default function DomainSearch() {
             <div className="flex bg-gray-100 rounded-xl p-1 gap-1">
               {(["register", "transfer"] as const).map(m => (
                 <button key={m} type="button" onClick={() => switchMode(m)}
-                  className={`relative px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${mode === m ? "bg-white text-[#6B21A8] shadow-sm" : "text-gray-500 hover:text-gray-700"}`}>
+                  className={`relative px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${mode === m ? "bg-white text-[#6B21A8] shadow-sm" : "text-gray-700 hover:text-gray-900"}`}>
                   {m === "register" ? "Register" : "Transfer"}
                   {mode === m && (
                     <motion.span layoutId="tab-indicator"
@@ -320,7 +320,7 @@ export default function DomainSearch() {
           </AnimatePresence>
 
           {/* Helper text */}
-          <p className="mt-5 text-center text-sm text-gray-400">
+          <p className="mt-5 text-center text-sm text-gray-600">
             {mode === "register"
               ? <>Type the full domain including its extension, e.g. <span className="font-mono text-gray-500">mybusiness.com</span></>
               : <>Enter a full domain (e.g. <span className="font-mono text-gray-500">yourbrand.com</span>) and we&apos;ll check eligibility and price instantly.</>}

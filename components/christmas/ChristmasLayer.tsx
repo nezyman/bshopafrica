@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { christmasHiddenPaths } from "@/config/theme";
 import { Garland } from "./Svg";
@@ -46,6 +47,17 @@ function Snowfall() {
 export default function ChristmasLayer() {
   const active = useChristmas();
   const pathname = usePathname();
+  const [snowOn, setSnowOn] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mq.matches) setSnowOn(false);
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setSnowOn(false);
+    };
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
   if (!active) return null;
   const hidden = christmasHiddenPaths.some((p) => pathname === p || pathname.startsWith(p + "/"));
@@ -54,7 +66,15 @@ export default function ChristmasLayer() {
 
   return (
     <>
-      <Snowfall />
+      {snowOn && <Snowfall />}
+      <button
+        type="button"
+        aria-pressed={!snowOn}
+        onClick={() => setSnowOn((v) => !v)}
+        className="fixed bottom-2 left-2 z-[36] rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-[#4c1d95] shadow ring-1 ring-[#4c1d95]/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6B21A8]"
+      >
+        {snowOn ? "Pause snow animation" : "Resume snow animation"}
+      </button>
       {!isHome && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-24 z-[1] hidden lg:block">
           <Garland side="left" variant="page" className="absolute left-0 top-0 w-[210px] xl:w-[250px]" />

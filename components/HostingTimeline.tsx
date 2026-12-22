@@ -14,49 +14,49 @@ const TIMELINE_STEPS = [
     label: "Order placed",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>,
     desc:  "Order confirmation card appears",
-    color: "bg-blue-500",
+    color: "bg-blue-700",
   },
   {
     time:  "0:15",
     label: "Server provisioned",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
     desc:  "Server rack allocated in Africa datacenter",
-    color: "bg-purple-500",
+    color: "bg-purple-700",
   },
   {
     time:  "0:30",
     label: "cPanel created",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>,
     desc:  "Control panel account ready",
-    color: "bg-indigo-500",
+    color: "bg-indigo-700",
   },
   {
     time:  "0:45",
     label: "SSL installed",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>,
     desc:  "Certificate active, your site is secure",
-    color: "bg-green-500",
+    color: "bg-green-700",
   },
   {
     time:  "1:00",
     label: "Nameservers configured",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
     desc:  "DNS records propagating",
-    color: "bg-teal-500",
+    color: "bg-teal-700",
   },
   {
     time:  "1:30",
     label: "Email accounts ready",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
     desc:  "Professional email on your domain",
-    color: "bg-orange-500",
+    color: "bg-orange-700",
   },
   {
     time:  "2:00",
     label: "YOUR SITE IS LIVE!",
     icon:  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>,
     desc:  "Your website is now online",
-    color: "bg-green-400",
+    color: "bg-green-700",
     final: true,
   },
 ];
@@ -235,7 +235,7 @@ function Timeline() {
               className={`w-14 h-14 rounded-2xl flex-shrink-0 flex flex-col items-center justify-center text-white shadow-lg z-10 ${step.color}`}
             >
               <div className="flex items-center justify-center">{step.icon}</div>
-              <span className="text-[9px] font-bold mt-0.5 opacity-80">{step.time}</span>
+              <span className="text-[10px] font-bold mt-0.5">{step.time}</span>
             </motion.div>
 
             {/* Card */}
@@ -248,14 +248,14 @@ function Timeline() {
               <p className={`font-bold text-sm ${step.final && lastFinal ? "text-green-400 text-base" : "text-white"}`}>
                 {step.label}
               </p>
-              <p className="text-gray-400 text-xs mt-0.5">{step.desc}</p>
+              <p className="text-gray-300 text-xs mt-0.5">{step.desc}</p>
               {step.final && lastFinal && (
                 <motion.a
                   href="/hosting"
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.5 }}
-                  className="inline-block mt-2 px-4 py-1.5 bg-green-500 text-white text-xs font-bold rounded-full hover:bg-green-400 transition-colors"
+                  className="inline-block mt-2 px-4 py-1.5 bg-green-700 text-white text-xs font-bold rounded-full hover:bg-green-800 transition-colors"
                 >
                   Get Started →
                 </motion.a>

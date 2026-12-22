@@ -132,7 +132,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         {/* best-value badge */}
         {plan.badge && (
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-white text-[#6B21A8] text-xs font-black tracking-widest px-5 py-1.5 rounded-full shadow-lg border-2 border-[#6B21A8] uppercase whitespace-nowrap">
-            <svg className="w-3.5 h-3.5 inline mr-1" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>{plan.badge}
+            <svg aria-hidden="true" focusable="false" className="w-3.5 h-3.5 inline mr-1" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>{plan.badge}
           </div>
         )}
 
@@ -147,11 +147,11 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
             <span className={`text-5xl font-black leading-none ${plan.best ? "text-white" : "text-[#6B21A8]"}`}>
               ${plan.monthly}
             </span>
-            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-300" : "text-gray-400"}`}>
+            <span className={`mb-1 text-sm font-medium ${plan.best ? "text-purple-200" : "text-gray-600"}`}>
               /month
             </span>
           </div>
-          <p className={`text-sm mt-1 ${plan.best ? "text-purple-200" : "text-gray-400"}`}>
+          <p className={`text-sm mt-1 ${plan.best ? "text-purple-200" : "text-gray-600"}`}>
             ${plan.yearly}/year billed annually
           </p>
         </div>
@@ -166,11 +166,18 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
               key={f.label}
               className="flex items-center justify-between text-sm"
             >
-              <span className={plan.best ? "text-purple-200" : "text-gray-500"}>
+              <span className={plan.best ? "text-purple-200" : "text-gray-600"}>
                 {f.label}
               </span>
               <span className={`font-semibold ${plan.best ? "text-white" : "text-black"}`}>
-                {f.value}
+                {f.value === "✓" ? (
+                  <>
+                    <span aria-hidden="true">✓</span>
+                    <span className="sr-only">Included</span>
+                  </>
+                ) : (
+                  f.value
+                )}
               </span>
             </li>
           ))}
@@ -180,6 +187,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
         <div className="mt-8">
           <button
             onClick={handleGetStarted}
+            aria-label={`Get Started with ${plan.name}`}
             className={`relative overflow-hidden group flex items-center justify-center w-full py-3.5 rounded-xl font-bold text-sm transition-all duration-300 cursor-pointer ${
               plan.best
                 ? "bg-white text-[#6B21A8] hover:shadow-[0_0_20px_rgba(255,255,255,0.4)]"
@@ -188,6 +196,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
           >
             <span className="relative z-10">Get Started</span>
             <span
+              aria-hidden="true"
               className={`absolute inset-0 transition-transform duration-[400ms] ease-out translate-x-[-101%] group-hover:translate-x-0 ${
                 plan.best ? "bg-purple-100" : "bg-[#581c87]"
               }`}
@@ -202,7 +211,7 @@ function PlanCard({ plan, index }: { plan: Plan; index: number }) {
 /* ─── Section ────────────────────────────────────────────────────────────── */
 export default function PricingCards() {
   return (
-    <section className="bg-white py-16 px-4 sm:px-6 lg:px-8">
+    <section aria-labelledby="pricing-heading" className="bg-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         {/* heading */}
         <motion.div
@@ -215,7 +224,7 @@ export default function PricingCards() {
           <span className="inline-block px-4 py-1.5 bg-purple-100 text-[#6B21A8] text-xs font-semibold tracking-widest rounded-full uppercase mb-4">
             Hosting Plans
           </span>
-          <h2 className="text-4xl sm:text-5xl font-black text-black">
+          <h2 id="pricing-heading" className="text-4xl sm:text-5xl font-black text-black">
             Simple, Transparent Pricing
           </h2>
           <p className="mt-4 text-gray-500 text-lg max-w-xl mx-auto">
@@ -232,7 +241,7 @@ export default function PricingCards() {
 
         {/* note */}
         <motion.p
-          className="mt-10 text-center text-sm text-gray-400"
+          className="mt-10 text-center text-sm text-gray-600"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

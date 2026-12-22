@@ -5,10 +5,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <SiteHeader />
-      {/* Extra top padding compensates for the announcement banner (if enabled)
-          shifting the fixed header stack down — see components/AnnouncementBanner.tsx.
-          Individual pages' own top padding is unaffected; this just adds to it. */}
-      <main className="flex-1" style={{ paddingTop: "var(--announce-h, 0px)" }}>
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none" style={{ paddingTop: "var(--announce-h, 0px)" }}>
         <PageTransition>{children}</PageTransition>
       </main>
       <SiteFooter />

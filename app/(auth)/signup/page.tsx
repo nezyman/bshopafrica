@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, useId, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Image from "next/image";
@@ -23,15 +23,14 @@ const fadeUp  = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" as const } },
 };
 
-/* ─── Icons ──────────────────────────────────────────────────────────────── */
 function EyeIcon({ open }: { open: boolean }) {
   return open ? (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true" focusable="false">
       <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       <circle cx="12" cy="12" r="3" />
     </svg>
   ) : (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5" aria-hidden="true" focusable="false">
       <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
       <line x1="1" y1="1" x2="23" y2="23" />
     </svg>
@@ -40,14 +39,13 @@ function EyeIcon({ open }: { open: boolean }) {
 
 function Spinner() {
   return (
-    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
     </svg>
   );
 }
 
-/* ─── Password strength ──────────────────────────────────────────────────── */
 function getStrength(pw: string): 0 | 1 | 2 | 3 {
   if (!pw) return 0;
   let s = 0;
@@ -60,13 +58,13 @@ function getStrength(pw: string): 0 | 1 | 2 | 3 {
 
 const STRENGTH_LABEL = ["", "Weak", "Fair", "Strong"];
 const STRENGTH_COLOR = ["", "bg-red-400", "bg-yellow-400", "bg-green-500"];
-const STRENGTH_TEXT  = ["", "text-red-500", "text-yellow-600", "text-green-600"];
+const STRENGTH_TEXT  = ["", "text-red-700", "text-yellow-800", "text-green-700"];
 
-function StrengthBar({ password }: { password: string }) {
+function StrengthBar({ password, id }: { password: string; id: string }) {
   const s = getStrength(password);
   if (!password) return null;
   return (
-    <div className="mt-2">
+    <div className="mt-2" id={id}>
       <div className="flex gap-1.5 h-1.5">
         {[1, 2, 3].map((i) => (
           <div
@@ -77,34 +75,38 @@ function StrengthBar({ password }: { password: string }) {
           />
         ))}
       </div>
-      <p className={`text-xs mt-1 font-semibold ${STRENGTH_TEXT[s]}`}>
+      <p role="status" aria-live="polite" className={`text-xs mt-1 font-semibold ${STRENGTH_TEXT[s]}`}>
+        <span className="sr-only">Password strength: </span>
         {STRENGTH_LABEL[s]}
       </p>
     </div>
   );
 }
 
-/* ─── Input component ────────────────────────────────────────────────────── */
 function Field({
   label,
   error,
+  id,
   children,
 }: {
   label: string;
   error?: string;
+  id: string;
   children: React.ReactNode;
 }) {
   return (
     <motion.div variants={fadeUp}>
-      <label className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>
+      <label htmlFor={id} className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>
       {children}
       {error && (
         <motion.p
+          id={`${id}-error`}
+          role="alert"
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-1 text-xs text-red-500 font-medium"
+          className="mt-1 text-xs text-red-700 font-medium"
         >
-          {error}
+          <span aria-hidden="true">✕ </span>{error}
         </motion.p>
       )}
     </motion.div>
@@ -112,9 +114,8 @@ function Field({
 }
 
 const INPUT =
-  "w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-400 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]";
+  "w-full px-4 py-3.5 rounded-xl border-2 border-gray-200 bg-gray-50 text-base text-black placeholder-gray-500 outline-none transition-all duration-300 hover:border-gray-300 focus:border-[#6B21A8] focus:bg-white focus:shadow-[0_0_0_4px_rgba(107,33,168,0.1)]";
 
-/* ─── Left panel ─────────────────────────────────────────────────────────── */
 function LeftPanel() {
   return (
     <motion.div
@@ -151,14 +152,14 @@ function LeftPanel() {
       </div>
 
       <div className="relative z-10 mt-auto mb-auto pt-16">
-        <motion.h1
+        <motion.p
           className="text-5xl font-black text-white mb-4 leading-tight"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3, duration: 0.75, ease: EASE }}
         >
           Start Your<br />Digital Journey
-        </motion.h1>
+        </motion.p>
         <motion.p
           className="text-purple-200 text-lg mb-10 max-w-xs leading-relaxed"
           initial={{ opacity: 0, y: 20 }}
@@ -177,7 +178,7 @@ function LeftPanel() {
               transition={{ delay: 0.55 + i * 0.1, duration: 0.5 }}
             >
               <span className="flex-shrink-0 w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-sm font-bold">
-                ✓
+                <span aria-hidden="true">✓</span>
               </span>
               <span className="text-white/90 font-medium">{perk}</span>
             </motion.li>
@@ -194,7 +195,6 @@ const HOSTING_PLANS: Record<string, { id: string; name: string; monthly: number;
   hosting_plus:    { id: "hosting_plus",    name: "Business Plus Kit",    monthly: 16, yearly: 192 },
 };
 
-/* ─── Signup Page ────────────────────────────────────────────────────────── */
 function SignupPageInner() {
   const router       = useRouter();
   const searchParams = useSearchParams();
@@ -212,6 +212,30 @@ function SignupPageInner() {
   const [agreed,          setAgreed]          = useState(false);
   const [loading,         setLoading]         = useState(false);
   const [errors,          setErrors]          = useState<Record<string, string>>({});
+  const uid = useId();
+  const ids = {
+    firstName: `${uid}-firstName`,
+    lastName: `${uid}-lastName`,
+    email: `${uid}-email`,
+    phone: `${uid}-phone`,
+    password: `${uid}-password`,
+    confirmPassword: `${uid}-confirmPassword`,
+    agreed: `${uid}-agreed`,
+    strength: `${uid}-strength`,
+  };
+  const apiRef = useRef<HTMLDivElement>(null);
+  const [focusKey, setFocusKey] = useState(0);
+
+  useEffect(() => {
+    if (focusKey === 0) return;
+    const order = ["firstName", "lastName", "email", "phone", "password", "confirmPassword", "agreed"] as const;
+    const first = order.find((k) => errors[k]);
+    if (first) {
+      document.getElementById(ids[first])?.focus();
+    } else if (errors.emailExists || errors.api) {
+      apiRef.current?.focus();
+    }
+  }, [focusKey]);
 
   const validate = () => {
     const e: Record<string, string> = {};
@@ -231,7 +255,10 @@ function SignupPageInner() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validate()) {
+      setFocusKey((k) => k + 1);
+      return;
+    }
     setLoading(true);
     setErrors({});
 
@@ -239,7 +266,6 @@ function SignupPageInner() {
     const timeout    = setTimeout(() => controller.abort(), 15000);
 
     try {
-      // Check if email already exists before attempting registration
       const checkRes  = await fetch("/api/whmcs", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -249,16 +275,12 @@ function SignupPageInner() {
       const checkJson = (await checkRes.json()) as { success: boolean; data?: { exists: boolean } };
       if (checkJson.data?.exists) {
         setErrors({ emailExists: email });
+        setFocusKey((k) => k + 1);
         setLoading(false);
         clearTimeout(timeout);
         return;
       }
 
-      // Proceed with registration
-      // No affid here — affiliates are only credited on a completed payment
-      // at checkout, never for a signup alone. Any referral code captured
-      // earlier (ReferralCapture / a shared link) is left untouched in
-      // localStorage so it still applies once the client actually checks out.
       const res = await fetch("/api/whmcs", {
         method:  "POST",
         headers: { "Content-Type": "application/json" },
@@ -288,14 +310,12 @@ function SignupPageInner() {
           ? "Registration failed. Please contact support if this persists."
           : raw || "Registration failed. Please try again.";
         setErrors({ api: msg });
+        setFocusKey((k) => k + 1);
         return;
       }
 
-      // setAuth() (not raw localStorage writes) so any previous client's
-      // cached notifications get cleared when a different client id logs in.
       setAuth(json.data.clientId, firstName, lastName, email, json.data.sessionToken);
 
-      // If came from hosting page, add plan to cart
       if (planParam && HOSTING_PLANS[planParam]) {
         const p = HOSTING_PLANS[planParam];
         addToCart({ id: p.id, type: "hosting", name: p.name, monthly: p.monthly, yearly: p.yearly, cycle: "yearly" });
@@ -307,8 +327,10 @@ function SignupPageInner() {
       clearTimeout(timeout);
       if (err instanceof Error && err.name === "AbortError") {
         setErrors({ api: "Request timed out. Please try again." });
+        setFocusKey((k) => k + 1);
       } else {
         setErrors({ api: "Something went wrong. Please try again." });
+        setFocusKey((k) => k + 1);
       }
     } finally {
       setLoading(false);
@@ -319,7 +341,6 @@ function SignupPageInner() {
     <div className="min-h-screen flex">
       <LeftPanel />
 
-      {/* Right — form (scrollable on small screens) */}
       <div className="w-full lg:w-1/2 flex items-start justify-center overflow-y-auto bg-white">
         <motion.div
           className="w-full max-w-md px-8 sm:px-12 py-12"
@@ -327,7 +348,6 @@ function SignupPageInner() {
           initial="hidden"
           animate="visible"
         >
-          {/* mobile logo */}
           <motion.div variants={fadeUp} className="lg:hidden mb-10 flex justify-center">
             <Image
               src="/logo.png"
@@ -339,50 +359,69 @@ function SignupPageInner() {
           </motion.div>
 
           <motion.div variants={fadeUp} className="mb-8">
-            <h2 className="text-3xl font-black text-black mb-1">Create Your Account</h2>
-            <p className="text-gray-500 text-sm">Get started in under 2 minutes.</p>
+            <h1 className="text-3xl font-black text-black mb-1">Create Your Account</h1>
+            <p className="text-gray-600 text-sm">Get started in under 2 minutes.</p>
           </motion.div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-5">
 
-            {/* First + Last Name */}
             <motion.div variants={fadeUp} className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor={ids.firstName} className="block text-sm font-semibold text-gray-700 mb-2">
                   First Name
                 </label>
                 <input
                   type="text"
+                  name="firstName"
+                  autoComplete="given-name"
+                  id={ids.firstName}
+                  aria-required="true"
+                  aria-invalid={errors.firstName ? true : undefined}
+                  aria-describedby={errors.firstName ? `${ids.firstName}-error` : undefined}
+                  
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder="Jane"
                   className={INPUT}
                 />
                 {errors.firstName && (
-                  <p className="mt-1 text-xs text-red-500 font-medium">{errors.firstName}</p>
+                  <p id={`${ids.firstName}-error`} role="alert" className="mt-1 text-xs text-red-700 font-medium"><span aria-hidden="true">✕ </span>{errors.firstName}</p>
                 )}
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label htmlFor={ids.lastName} className="block text-sm font-semibold text-gray-700 mb-2">
                   Last Name
                 </label>
                 <input
                   type="text"
+                  name="lastName"
+                  autoComplete="family-name"
+                  id={ids.lastName}
+                  aria-required="true"
+                  aria-invalid={errors.lastName ? true : undefined}
+                  aria-describedby={errors.lastName ? `${ids.lastName}-error` : undefined}
+                  
                   value={lastName}
                   onChange={(e) => setLastName(e.target.value)}
                   placeholder="Doe"
                   className={INPUT}
                 />
                 {errors.lastName && (
-                  <p className="mt-1 text-xs text-red-500 font-medium">{errors.lastName}</p>
+                  <p id={`${ids.lastName}-error`} role="alert" className="mt-1 text-xs text-red-700 font-medium"><span aria-hidden="true">✕ </span>{errors.lastName}</p>
                 )}
               </div>
             </motion.div>
 
-            {/* Email */}
-            <Field label="Email Address" error={errors.email}>
+            <Field label="Email Address" error={errors.email} id={ids.email}>
               <input
                 type="email"
+                name="email"
+                autoComplete="email"
+                id={ids.email}
+                  aria-required="true"
+                  aria-invalid={errors.email ? true : undefined}
+                  aria-describedby={errors.email ? `${ids.email}-error` : undefined}
+                  
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@company.com"
@@ -390,10 +429,17 @@ function SignupPageInner() {
               />
             </Field>
 
-            {/* Phone */}
-            <Field label="Phone Number" error={errors.phone}>
+            <Field label="Phone Number" error={errors.phone} id={ids.phone}>
               <input
                 type="tel"
+                name="phone"
+                autoComplete="tel"
+                inputMode="tel"
+                id={ids.phone}
+                  aria-required="true"
+                  aria-invalid={errors.phone ? true : undefined}
+                  aria-describedby={errors.phone ? `${ids.phone}-error` : undefined}
+                  
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+250 700 000 000"
@@ -401,11 +447,16 @@ function SignupPageInner() {
               />
             </Field>
 
-            {/* Password */}
-            <Field label="Password" error={errors.password}>
+            <Field label="Password" error={errors.password} id={ids.password}>
               <div className="relative">
                 <input
                   type={showPw ? "text" : "password"}
+                  name="password"
+                  autoComplete="new-password"
+                  id={ids.password}
+                  aria-required="true"
+                  aria-invalid={errors.password ? true : undefined}
+                  aria-describedby={errors.password ? `${ids.password}-error ${ids.strength}` : ids.strength}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Min. 8 characters"
@@ -414,20 +465,26 @@ function SignupPageInner() {
                 <button
                   type="button"
                   onClick={() => setShowPw((v) => !v)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6B21A8] transition-colors"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-gray-600 hover:text-[#6B21A8] transition-colors"
                   aria-label={showPw ? "Hide password" : "Show password"}
+                  aria-pressed={showPw}
                 >
                   <EyeIcon open={showPw} />
                 </button>
               </div>
-              <StrengthBar password={password} />
+              <StrengthBar password={password} id={ids.strength} />
             </Field>
 
-            {/* Confirm Password */}
-            <Field label="Confirm Password" error={errors.confirmPassword}>
+            <Field label="Confirm Password" error={errors.confirmPassword} id={ids.confirmPassword}>
               <div className="relative">
                 <input
                   type={showCpw ? "text" : "password"}
+                  name="confirmPassword"
+                  autoComplete="new-password"
+                  id={ids.confirmPassword}
+                  aria-required="true"
+                  aria-invalid={errors.confirmPassword ? true : undefined}
+                  aria-describedby={errors.confirmPassword ? `${ids.confirmPassword}-error` : undefined}
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter your password"
@@ -436,57 +493,60 @@ function SignupPageInner() {
                 <button
                   type="button"
                   onClick={() => setShowCpw((v) => !v)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#6B21A8] transition-colors"
-                  aria-label={showCpw ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-gray-600 hover:text-[#6B21A8] transition-colors"
+                  aria-label={showCpw ? "Hide confirm password" : "Show confirm password"}
+                  aria-pressed={showCpw}
                 >
                   <EyeIcon open={showCpw} />
                 </button>
               </div>
             </Field>
 
-            {/* Terms checkbox */}
             <motion.div variants={fadeUp}>
               <label className="flex items-start gap-3 cursor-pointer group">
                 <div className="relative mt-0.5 flex-shrink-0">
                   <input
                     type="checkbox"
+                    id={ids.agreed}
                     checked={agreed}
                     onChange={(e) => setAgreed(e.target.checked)}
-                    className="sr-only"
+                    aria-required="true"
+                    aria-invalid={errors.agreed ? true : undefined}
+                    aria-describedby={errors.agreed ? `${ids.agreed}-error` : undefined}
+                    className="peer sr-only"
                   />
                   <div
-                    className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-200 cursor-pointer ${
+                    className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-200 cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-[#6B21A8] peer-focus-visible:ring-offset-2 ${
                       agreed
                         ? "bg-[#6B21A8] border-[#6B21A8]"
-                        : "bg-white border-gray-300 group-hover:border-[#6B21A8]"
+                        : "bg-white border-gray-500 group-hover:border-[#6B21A8]"
                     }`}
                   >
                     {agreed && (
-                      <svg viewBox="0 0 12 10" fill="none" className="w-3 h-3">
+                      <svg viewBox="0 0 12 10" fill="none" className="w-3 h-3" aria-hidden="true" focusable="false">
                         <path d="M1 5l3.5 3.5L11 1" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     )}
                   </div>
                 </div>
-                <span className="text-sm text-gray-600 leading-snug">
+                <span className="text-sm text-gray-700 leading-snug">
                   I agree to the{" "}
                   <Link href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#6B21A8] font-semibold hover:underline">
-                    Terms of Service
+                    Terms of Service<span className="sr-only"> (opens in new tab)</span>
                   </Link>{" "}
                   and{" "}
                   <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="text-[#6B21A8] font-semibold hover:underline">
-                    Privacy Policy
+                    Privacy Policy<span className="sr-only"> (opens in new tab)</span>
                   </Link>
                 </span>
               </label>
               {errors.agreed && (
-                <p className="mt-1 text-xs text-red-500 font-medium">{errors.agreed}</p>
+                <p id={`${ids.agreed}-error`} role="alert" className="mt-1 text-xs text-red-700 font-medium"><span aria-hidden="true">✕ </span>{errors.agreed}</p>
               )}
             </motion.div>
 
-            {/* Email already exists */}
             {errors.emailExists && (
-              <motion.div variants={fadeUp} className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 space-y-1">
+              <motion.div variants={fadeUp} ref={apiRef} tabIndex={-1} role="alert" className="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 space-y-1 outline-none">
                 <p className="text-sm text-amber-800 font-semibold">
                   An account with this email already exists.
                 </p>
@@ -500,16 +560,14 @@ function SignupPageInner() {
               </motion.div>
             )}
 
-            {/* API error */}
             {errors.api && (
-              <motion.div variants={fadeUp}>
-                <p className="text-sm text-red-600 font-medium bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+              <motion.div variants={fadeUp} ref={apiRef} tabIndex={-1} role="alert" className="outline-none">
+                <p className="text-sm text-red-700 font-medium bg-red-50 border border-red-200 rounded-xl px-4 py-3">
                   {errors.api}
                 </p>
               </motion.div>
             )}
 
-            {/* Submit */}
             <motion.div variants={fadeUp}>
               <motion.button
                 type="submit"
@@ -520,11 +578,11 @@ function SignupPageInner() {
               >
                 {loading ? <><Spinner /><span>Creating account…</span></> : "Create Account"}
               </motion.button>
+              <p role="status" aria-live="polite" className="sr-only">{loading ? "Creating account…" : ""}</p>
             </motion.div>
           </form>
 
-          {/* Log in link */}
-          <motion.p variants={fadeUp} className="mt-8 text-center text-sm text-gray-500">
+          <motion.p variants={fadeUp} className="mt-8 text-center text-sm text-gray-600">
             Already have an account?{" "}
             <Link href="/login" className="text-[#6B21A8] font-bold hover:underline">
               Log in

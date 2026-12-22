@@ -19,7 +19,7 @@ export default function NotFound() {
     <div className="min-h-screen flex flex-col">
       <SiteHeader />
 
-      <main className="flex-1" style={{ paddingTop: "var(--announce-h, 0px)" }}>
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none" style={{ paddingTop: "var(--announce-h, 0px)" }}>
         {/* Purple gradient hero */}
         <div className="relative bg-gradient-to-br from-[#3b0764] via-[#6B21A8] to-[#4c1d95] pt-32 pb-20 px-4 text-center overflow-hidden">
           <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] rounded-full opacity-20"

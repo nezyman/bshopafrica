@@ -25,7 +25,7 @@ export function SiteHeader() {
       ) : (
         <>
           <AnnouncementBanner />
-          <div className="fixed left-0 right-0 z-50 h-8 bg-black flex items-center justify-center px-4"
+          <div role="region" aria-label="Announcement" className="fixed left-0 right-0 z-50 h-8 bg-black flex items-center justify-center px-4"
             style={{ top: "var(--announce-h, 0px)" }}>
             <p className="text-sm font-semibold tracking-wide shimmer-text whitespace-nowrap">
               Get a FREE DOMAIN on Your First Year
